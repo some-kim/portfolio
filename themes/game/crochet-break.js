@@ -12,41 +12,41 @@ function countIdleTime() {
   me.idle = isStill && !isPressing ? (me.idle || 0) + 1 : 0;
 }
 
-//the scarf theyre making gets longer the longer you wait
+//the blanket in their lap gets bigger the longer you wait
 function drawCrochetBreak(ctx) {
   const me = player;
-  const direction = me.face ? -1 : 1;
-  const x = Math.round(me.x);
-  const y = Math.round(me.y);
-  const time = me.idle - SIT_AFTER;
+  const left = Math.round(me.x) - 7;
+  const top = Math.round(me.y) - 18;
   //this fixes the yarn floating in the air when you sit near an edge
   const edge = me.on || { x: 0, w: worldWidth };
-  const dot = (colour, away, up, wide = 1, tall = 1) => {
-    const left = direction > 0 ? x + away : x - away - wide;
-    if (left >= edge.x - 3 && left + wide <= edge.x + edge.w + 3) {
-      rect(ctx, colour, left, y - up, wide, tall);
+  const dot = (colour, column, row, wide = 1, tall = 1) => {
+    const x = left + (me.face ? 14 - column - wide : column);
+    if (x >= edge.x - 3 && x + wide <= edge.x + edge.w + 3) {
+      rect(ctx, colour, x, top + row, wide, tall);
     }
   };
-  //the ball behind them with yarn going to their hands
-  dot('#d69a1e', -13, 5, 5, 5);
-  dot('#ffd447', -12, 5, 3, 5);
-  dot('#ffd447', -13, 4, 5, 3);
-  dot('#d69a1e', -12, 3, 3, 1);
-  dot('#d69a1e', -8, 1, 3, 1);
-  const rows = Math.min(16, 2 + Math.floor(time / 45));
-  for (let i = 0; i < rows; i++) {
-    const colour = yarnColours[Math.floor(i / 2) % 2];
-    //hangs down from the hands first and then lies on the floor
-    if (i < 6) {
-      dot(colour, 5, 7 - i, 3);
-    } else {
-      dot(colour, 8 + i - 6, 2, 1, 2);
-    }
+  //the ball of yarn on the floor next to them
+  dot('#d69a1e', -6, 13, 5, 5);
+  dot('#ffd447', -5, 13, 3, 5);
+  dot('#ffd447', -6, 14, 5, 3);
+  dot('#d69a1e', -5, 15, 3);
+  dot('#d69a1e', -1, 17, 2);
+  //stripes go across so it looks like a blanket, this fixes it looking like long striped feet
+  const size = Math.min(7, Math.floor((me.idle - SIT_AFTER) / 70));
+  const tall = Math.min(5, 2 + size);
+  const wide = 6 + 2 * Math.max(0, size - 3);
+  for (let row = 0; row < tall; row++) {
+    //only the part on their lap gets wide, the top stays between their hands
+    const width = row < 2 ? 6 : Math.min(wide, 12);
+    dot(PURPLE_AND_GREEN[row % 2], 7 - width / 2, 13 + row, width);
   }
+  //both hands and the hook stay low, this fixes it looking like theyre smoking
   const poke = clock % 24 < 12 ? 0 : 1;
-  dot('#b8431c', 4, 7, 2);
-  dot('#e9edf0', 4 + poke, 8 + poke, 5);
-  dot('#8a93a3', 8 + poke, 9 + poke);
+  dot('#b8431c', 3, 13, 1, 2);
+  dot('#b8431c', 10, 13 - poke, 1, 2);
+  dot('#7fe0ea', 9, 14 - poke);
+  dot('#7fe0ea', 8, 13 - poke);
+  dot('#7fe0ea', 7, 12 - poke);
 }
 
 //the scarf you win for finding all four secrets, left and top are the corner of the player

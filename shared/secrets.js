@@ -80,17 +80,23 @@ function addSecret(place, parent, drawing) {
   return button;
 }
 
-//the two colours you used most in your swatch, or pink and cream if you didnt make one
+//the two colours you used most in your swatch, or purple and green if you didnt make one
+//cream and gold get skipped, this fixes the scarf looking like skin
+const PURPLE_AND_GREEN = ['#6f3fa8', '#7ccf5a'];
+const LOOKS_LIKE_SKIN = ['#f3e3bf', '#e9a92f'];
+
 function scarfColours() {
   try {
     const counts = {};
     JSON.parse(localStorage.getItem('swatch'))
       .flat()
       .forEach((colour) => (counts[colour] = (counts[colour] || 0) + 1));
-    const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const top = Object.keys(counts)
+      .filter((colour) => !LOOKS_LIKE_SKIN.includes(colour))
+      .sort((a, b) => counts[b] - counts[a]);
     if (top.length > 1 && top.every((colour) => /^#[0-9a-f]{6}$/.test(colour))) {
       return top.slice(0, 2);
     }
   } catch {}
-  return ['#a3325f', '#f3e3bf'];
+  return PURPLE_AND_GREEN;
 }

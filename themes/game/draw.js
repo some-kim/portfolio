@@ -282,9 +282,6 @@ function draw() {
   const sprite = PLAYER_SPRITES[pose][me.ladder ? Math.floor(me.walk) % 2 : me.face];
   const squash = Math.round(me.squash);
   const bob = pose === 'b' ? 1 : 0;
-  if (pose === 'sit') {
-    drawCrochetBreak(ctx);
-  }
   //blink for a second after getting hit
   if (!(me.safe > clock && clock % 6 < 3)) {
     ctx.drawImage(
@@ -298,12 +295,16 @@ function draw() {
       drawNeckScarf(
         ctx,
         Math.round(me.x) - 7,
-        Math.round(me.y) - 18 + squash - bob + (pose === 'sit' ? 3 : 0),
+        Math.round(me.y) - 18 + squash - bob + (pose === 'sit' ? 1 : 0),
         me.face,
         Math.abs(me.vx) * 1.6,
         pose === 'sit' ? 5 : 6,
       );
     }
+  }
+  //goes last so the blanket sits on top of their lap
+  if (pose === 'sit') {
+    drawCrochetBreak(ctx);
   }
   //n means its a music note, the rest are just squares
   for (const p of particles) {

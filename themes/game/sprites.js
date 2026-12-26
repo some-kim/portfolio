@@ -141,18 +141,18 @@ PLAYER_SPRITES.climb = [
   ]),
 ];
 
-//sitting down, the legs stick out in front
+//sitting cross legged with both hands in front
 PLAYER_SPRITES.sit = [
   makeSprite([
     '..............',
-    '..............',
-    '..............',
     ...HEAD,
     '..Ooooooooo...',
-    '..OoooooooOO..',
-    '..Oooooooooo..',
-    '..bbbbbbbbbcc.',
-    '..bbbbbbbbbcc.',
+    '.OoooooooooO..',
+    '.OooOooooOoO..',
+    '.OOooooooooO..',
+    '..bbbbbbbbbb..',
+    '.bbbbbbbbbbbb.',
+    '.bbBBBBBBBBbb.',
   ]),
 ];
 
