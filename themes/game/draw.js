@@ -273,13 +273,18 @@ function draw() {
     : !me.ground
       ? 'j'
       : standing
-        ? clock % 190 < 7
+        ? isCrocheting()
+          ? 'sit'
+          : clock % 190 < 7
           ? 'blink'
           : 'i'
         : ['a', 'b', 'c', 'b'][Math.floor(me.walk) % 4];
   const sprite = PLAYER_SPRITES[pose][me.ladder ? Math.floor(me.walk) % 2 : me.face];
   const squash = Math.round(me.squash);
   const bob = pose === 'b' ? 1 : 0;
+  if (pose === 'sit') {
+    drawCrochetBreak(ctx);
+  }
   //blink for a second after getting hit
   if (!(me.safe > clock && clock % 6 < 3)) {
     ctx.drawImage(
@@ -289,6 +294,16 @@ function draw() {
       14 + 2 * Math.max(-2, Math.ceil(squash / 2)),
       18 - squash,
     );
+    if (hasScarf()) {
+      drawNeckScarf(
+        ctx,
+        Math.round(me.x) - 7,
+        Math.round(me.y) - 18 + squash - bob + (pose === 'sit' ? 3 : 0),
+        me.face,
+        Math.abs(me.vx) * 1.6,
+        pose === 'sit' ? 5 : 6,
+      );
+    }
   }
   //n means its a music note, the rest are just squares
   for (const p of particles) {

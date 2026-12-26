@@ -24,6 +24,8 @@ function mount(id) {
     panelsHTML +
     '<canvas id="wipe" aria-hidden="true"></canvas>';
   document.body.dataset.theme = id;
+  hideToast();
+  updateHunt();
   //the theme gets its own versions of these so we can shut them all off later
   //this fixes old themes still animating in the background after you switch
   const env = {

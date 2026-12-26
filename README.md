@@ -1,7 +1,7 @@
 # Portfolio
 
 My personal site. It has four looks you can switch between: video game, circuits, crochet and plants.
-Each one has something to play with: the game, the Game of Life behind the circuit board, a swatch to crochet and a ball of yarn, and a garden you plant yourself.
+Each one has something to play with: the game, the Game of Life behind the circuit board, a swatch to crochet and a ball of yarn, and a garden you plant yourself. Each theme also hides something from another one, and finding all four unlocks a scarf for the game character.
 
 `index.html` is the finished site and works by itself. Open it in a browser and that's it.
 

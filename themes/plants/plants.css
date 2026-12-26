@@ -244,7 +244,7 @@ h2 {
   text-wrap: pretty;
 }
 .hero .go {
-  margin-top: 1rem;
+  margin-top: 0;
   font-size: 1.25rem;
   max-width: none;
   line-height: 1.4;
@@ -390,5 +390,33 @@ body.night {
   .plot canvas,
   #turf {
     transition: none;
+  }
+}
+
+/*the chip in the dirt, the light is the after part so it can blink*/
+.buried {
+  width: 3.5rem;
+  height: 3rem;
+  transform: rotate(-24deg);
+}
+.buried::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 24%;
+  width: 0.5rem;
+  height: 0.35rem;
+  background: #ff4a2b;
+  box-shadow: 0 0 9px 2px #ff4a2b;
+  animation: blink 2s steps(1) infinite;
+}
+@keyframes blink {
+  60% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buried::after {
+    animation: none;
   }
 }

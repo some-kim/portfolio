@@ -80,9 +80,27 @@ async function tryCrochet(browser, kind) {
   if (crocheted === drawn) {
     problem('the hook didnt crochet anything');
   }
+  //it sews itself on after a second
+  await page.waitForFunction(() => document.querySelector('#maker').hidden);
+  await page.waitForTimeout(kind === 'still' ? 200 : 5000);
+  const height = () => page.evaluate(() => document.querySelector('.scarf').offsetHeight);
+  if ((await height()) <= heightBefore) {
+    problem('the swatch didnt make the scarf longer');
+  }
+  await page.reload();
+  await page.waitForTimeout(1200);
+  if ((await page.textContent('#pull')) !== 'Pull it to make another') {
+    problem('the swatch was gone after a refresh');
+  }
+  await toEnd();
+  await page.waitForSelector('#pull.ready');
+  await toEnd();
+  await press('#pull');
+  await page.waitForSelector('#maker:not([hidden])');
+  await page.waitForTimeout(kind === 'still' ? 100 : 900);
   await press('#putback');
   await page.waitForFunction(
-    (height) => Math.abs(document.querySelector('.scarf').offsetHeight - height) < 2,
+    (before) => Math.abs(document.querySelector('.scarf').offsetHeight - before) < 2,
     heightBefore,
   );
 

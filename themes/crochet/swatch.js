@@ -1,5 +1,5 @@
 //the blank swatch you get after pulling the yarn, draw a pattern and the hook makes it
-const CHART_COLS = 21;
+const CHART_COLS = 20;
 const CHART_ROWS = 16;
 const BLANK = '#f3e3bf';
 const YARNS = [
@@ -146,6 +146,12 @@ async function crochetIt() {
   });
   crocheting = false;
   drawSwatch();
+  //a second to look at it before it goes on the scarf
+  setTimeout(() => {
+    if (!maker.hidden && !crocheting && stitchesDone) {
+      sewSwatch();
+    }
+  }, 1100);
 }
 
 $('#crochetit').addEventListener('click', crochetIt);

@@ -231,7 +231,8 @@ main {
 footer {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /*this fixes the contacts being huge on big screens*/
+  grid-template-columns: repeat(2, minmax(0, 14rem));
   gap: clamp(0.5rem, 1.4vw, 1.1rem);
   padding: 0 clamp(1.25rem, 6vw, 5.5rem);
 }
@@ -242,7 +243,7 @@ footer > a {
   transition: background-position 0.75s cubic-bezier(0.3, 0.1, 0.2, 1);
   color: #2b2008;
   font-weight: 700;
-  height: 9.5rem;
+  height: 5.5rem;
   display: flex;
   align-items: end;
   justify-content: center;
@@ -255,6 +256,7 @@ footer > a:hover {
   text-decoration: underline;
 }
 .page.again {
+  display: block;
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
 }
@@ -366,7 +368,7 @@ footer > a:hover {
   --barink: #f2bd1d;
 }
 .hrow .introbox {
-  flex: 0 1 46rem;
+  flex: 0 1 51rem;
 }
 .hrow .who {
   font-weight: 700;
@@ -439,9 +441,6 @@ footer > a:hover {
     width: auto;
     padding-left: 0;
   }
-  footer > a {
-    height: 6rem;
-  }
   .toy {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -455,4 +454,15 @@ footer > a:hover {
   .hrow .power {
     margin-left: 0;
   }
+}
+
+/*the yarn sits in the gap under highlights so it never touches words*/
+#highlights {
+  position: relative;
+}
+.tangle {
+  right: 3%;
+  bottom: -3.6rem;
+  width: 6.9rem;
+  height: 3rem;
 }

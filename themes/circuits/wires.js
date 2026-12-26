@@ -24,7 +24,8 @@ const LETTERS = {
   I: ['12,0 12,100', 22],
   M: ['0,100 0,0 32,32 64,0 64,100', 64],
   O: ['12,0 42,0 54,12 54,88 42,100 12,100 0,88 0,12 12,0', 54],
-  N: ['0,100 0,0|0,20 56,76|56,0 56,100', 56],
+  //one line all the way through, this fixes the joints of the n sitting on top of each other
+  N: ['0,100 0,0 56,100 56,0', 56],
   E: ['50,0 12,0 0,12 0,88 12,100 50,100|0,49 40,49', 50],
   W: ['0,0 0,100 32,68 64,100 64,0', 64],
   A: ['0,100 0,28 28,0 56,28 56,100|0,62 56,62', 56],
@@ -592,7 +593,7 @@ function drawWires() {
       ...textBoxes(boardBox, '.hrow p,.silk h3,.silk p,.ptitle', board),
       ...$$('.sec', board).map((e) => boxOf(e, boardBox, narrow ? 6 : 26)),
       //this fixes wires going through the theme pictures, separate pages dont have any
-      ...$$('.looks,.next-look', board).map((e) => boxOf(e, boardBox, 12)),
+      ...$$('.looks,.next-look,.hunt', board).map((e) => boxOf(e, boardBox, 12)),
       boxOf($('footer>a'), boardBox, 6),
       boxOf($('footer>a:last-child'), boardBox, 6),
       [0, height - 160, width, height],

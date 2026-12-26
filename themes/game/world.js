@@ -123,9 +123,11 @@ function buildWorld() {
   const signHeight = isMobile ? 14 * signCell + 14 : 7 * signCell + 5;
   //this fixes the name covering the play button on medium screens
   //the roof now moves down to fit the text plus the name instead of being a fixed height
+  //leaves room for the sunflower when it has to grow on top of the name
+  const flowerRoom = !huntIsOn ? 0 : isMobile ? 14 : buildingWidth - 70 * signCell < 90 ? 7 : 0;
   roofY = Math.round(
     Math.max(
-      Math.ceil($('#hero').offsetHeight / pixelSize) + signHeight + (isMobile ? 5 : 12),
+      Math.ceil($('#hero').offsetHeight / pixelSize) + signHeight + (isMobile ? 5 : 12) + flowerRoom,
       isMobile ? 0 : Math.min(240, viewHeight * 0.84),
     ),
   );
@@ -394,6 +396,7 @@ function buildWorld() {
       px += (grid[0].length + 1) * blockSize;
     }
   });
+  placeSunflower();
   //one ladder per floor, they switch sides so you have to walk across
   for (let i = 0; i < floors.length; i++) {
     const px = i % 2 ? buildingX + 7 : buildingX + buildingWidth - 19;

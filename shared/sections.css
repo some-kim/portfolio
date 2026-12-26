@@ -181,6 +181,19 @@
   background-repeat: no-repeat;
 }
 
+/*the links and the pictures share a line, the pictures only drop down if there is no room*/
+.introline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 2.4rem;
+  margin-top: 1.1rem;
+}
+.introline .go,
+.introline .looks {
+  margin-top: 0;
+}
+
 /*pick a look in the intro*/
 .looks {
   display: flex;
@@ -239,6 +252,90 @@
   }
 }
 
+/*the hidden things*/
+.secret {
+  position: absolute;
+  z-index: 2;
+}
+.secret > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wiggle > * {
+  animation: wiggle 0.6s;
+}
+@keyframes wiggle {
+  20% {
+    transform: rotate(-12deg) scale(1.15);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.2);
+  }
+  80% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiggle > * {
+    animation: none;
+  }
+}
+.hunt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.slots {
+  display: flex;
+  gap: 0.35rem;
+}
+.slots .look {
+  width: 1.7rem;
+  height: 1.7rem;
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.slots .got {
+  opacity: 1;
+  filter: none;
+}
+#toast {
+  position: fixed;
+  z-index: 9;
+  top: 4rem;
+  right: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  max-width: min(26rem, 100vw - 2rem);
+  padding: 0.9rem 1.1rem;
+  background: var(--bar, #1d2433);
+  color: var(--barink, #fff);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+}
+#toast button {
+  padding: 0.35rem 0.8rem;
+  background: var(--barink, #fff);
+  color: var(--bar, #1d2433);
+  font-weight: 700;
+}
+
 /*covers everything while the theme changes*/
 #cover {
   position: fixed;
@@ -285,6 +382,9 @@
   #themes .look {
     width: 1.1rem;
     height: 1.1rem;
+  }
+  .introline .looks {
+    width: 100%;
   }
   /*the label gets its own line so the four pictures fit in a row*/
   .looks b {

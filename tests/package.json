@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "setup": "npm install && playwright install chromium",
-    "test": "node overlap.js && node themes.js && node pickers.js && node extras.js && node game.js"
+    "test": "node overlap.js && node themes.js && node pickers.js && node extras.js && node secrets.js && node game.js"
   },
   "devDependencies": {
     "playwright": "^1.50.0"

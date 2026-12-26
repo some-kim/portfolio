@@ -23,12 +23,15 @@
     </div>
     <!--the current theme goes in root and gets swapped out when you pick another one-->
     <div id="root"><div id="site">{{html}}</div>{{panels}}</div>
+    <!--pops up when you find something thats hidden-->
+    {{toast}}
     <!--covers the screen while the themes swap-->
     <canvas id="cover" aria-hidden="true"></canvas>
     <script>
 const THEMES = {
 {{themes}}
 };
+{{secrets}}
 {{switcher}}
     </script>
   </body>

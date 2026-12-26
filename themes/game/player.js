@@ -133,6 +133,7 @@ function step() {
       }
     }
   }
+  countIdleTime();
   me.squash *= 0.78;
   letters.forEach((block) => (block.d *= 0.88));
   //pick up items by touching them

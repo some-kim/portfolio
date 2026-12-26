@@ -141,6 +141,21 @@ PLAYER_SPRITES.climb = [
   ]),
 ];
 
+//sitting down, the legs stick out in front
+PLAYER_SPRITES.sit = [
+  makeSprite([
+    '..............',
+    '..............',
+    '..............',
+    ...HEAD,
+    '..Ooooooooo...',
+    '..OoooooooOO..',
+    '..Oooooooooo..',
+    '..bbbbbbbbbcc.',
+    '..bbbbbbbbbcc.',
+  ]),
+];
+
 for (const k in PLAYER_SPRITES) {
   PLAYER_SPRITES[k].push(flipSprite(PLAYER_SPRITES[k][0]));
 }

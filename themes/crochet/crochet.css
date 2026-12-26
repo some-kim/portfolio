@@ -226,7 +226,7 @@ header {
 }
 #chart {
   width: 100%;
-  aspect-ratio: 21 / 13.4;
+  aspect-ratio: 20 / 13.4;
   touch-action: none;
   cursor: crosshair;
 }
@@ -355,4 +355,20 @@ header {
   .band .small {
     display: none;
   }
+}
+
+/*the character hiding behind the scarf*/
+.peek {
+  z-index: 0;
+  width: clamp(2.4rem, 5vw, 4.4rem);
+  height: clamp(2.4rem, 5vw, 4.4rem);
+  right: 0;
+  visibility: hidden;
+  transition:
+    right 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+    visibility 0.1s;
+}
+.peek.out {
+  right: calc(clamp(2.4rem, 5vw, 4.4rem) * -0.42);
+  visibility: visible;
 }

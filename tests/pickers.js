@@ -10,7 +10,7 @@ const problems = [];
 //this part runs inside the page
 function lookAtThePage() {
   const bar = document.querySelector('#themes');
-  const pictures = [...document.querySelectorAll('.look')];
+  const pictures = [...document.querySelectorAll('.look:not(.secret *)')];
   return {
     theme: document.body.dataset.theme,
     focused: document.activeElement.dataset.theme,
@@ -56,8 +56,8 @@ async function tryPickers(browser, width) {
     const now = await page.evaluate(lookAtThePage);
     if (now.theme !== theme) problem(`intro picture opened ${now.theme} instead of ${theme}`);
     if (now.focused !== theme) problem(`${theme} lost the keyboard spot`);
-    //four in the bar, four in the intro and one at the end
-    if (!now.picturesLoaded || now.pictureCount !== 9) problem(`${theme} is missing pictures`);
+    //four in the bar, four in the intro, one at the end and four small ones in each of the two found lists
+    if (!now.picturesLoaded || now.pictureCount !== 17) problem(`${theme} is missing pictures`);
     if (!now.barFits) problem(`${theme} bar is too wide`);
     if (now.email) problem(`${theme} shows an email`);
     const blocked = await page.evaluate(findBlockedLinks);

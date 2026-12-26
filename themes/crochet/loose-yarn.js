@@ -1,20 +1,29 @@
 //the loose bit of yarn at the end of the scarf, pull it and the end comes undone
-const TAIL_ROWS = 20;
+const PLAIN_ROWS = 20;
+//the row where the last project ends, a swatch gets sewn on right here
+const seamRow = charts.length * (BAND_ROWS + 2);
 const pullButton = $('#pull');
 const maker = $('#maker');
 let rowsGone = 0;
 let puttingBack = false;
 let unravelling = false;
 let hand = null;
+let sewing = false;
+let sewProgress = 1;
+//the pattern thats sewn on, empty until someone makes one
+let sewn = null;
+
+//a sewn on swatch is bigger than the plain striped end, each square is 2 by 2 stitches
+const tailRows = () => (sewn ? CHART_ROWS * 2 + 4 : PLAIN_ROWS);
 
 //the box gets shorter as the scarf does so there is no big empty gap left behind
 function setScarfHeight() {
   const { stitchW, stitchH, rows } = scarf;
   const room = pullButton.offsetHeight + 16;
-  const gone = rowsGone / TAIL_ROWS;
+  const gone = rowsGone / tailRows();
   scarfBox.style.height =
     (rows - rowsGone) * stitchH + stitchW * 13 + room * (1 - gone) + 'px';
-  bands[6].style.minHeight = (TAIL_ROWS - rowsGone) * stitchH + 'px';
+  bands[6].style.minHeight = (tailRows() - rowsGone) * stitchH + 'px';
 }
 
 //a long wobbly piece of yarn that goes through all the points
@@ -72,21 +81,28 @@ function drawLooseYarn(ctx, rows, scrolled, now) {
 
 //the fringe disappears while its coming undone and shows up again at the new end
 const fringeAmount = () => {
-  const gone = rowsGone / TAIL_ROWS;
+  const gone = rowsGone / tailRows();
   return clamp(Math.max(1 - gone * 8, (gone - 0.88) * 8.4));
 };
 
 async function pullYarn() {
-  if (unravelling || puttingBack || rowsGone) {
+  if (unravelling || puttingBack || sewing || rowsGone) {
     return;
   }
   unravelling = true;
-  await tween(reducedMotion ? 1 : 2600, (progress) => {
-    rowsGone = TAIL_ROWS * progress;
+  await tween(reducedMotion ? 1 : sewn ? 3800 : 2600, (progress) => {
+    rowsGone = tailRows() * progress;
     setScarfHeight();
   });
   unravelling = false;
   hand = null;
+  if (sewn) {
+    //your pattern stays on the chart so you can change it
+    forgetSwatch();
+    rowsGone = PLAIN_ROWS;
+    scarf.rows = totalRows();
+    stitchesDone = 0;
+  }
   pullButton.hidden = true;
   maker.hidden = false;
   fitMaker();
@@ -103,7 +119,7 @@ async function putScarfBack() {
   pullButton.hidden = false;
   scarfBox.scrollIntoView({ block: 'end', behavior: 'instant' });
   await tween(reducedMotion ? 1 : 1800, (progress) => {
-    rowsGone = TAIL_ROWS * (1 - progress);
+    rowsGone = PLAIN_ROWS * (1 - progress);
     setScarfHeight();
   });
   puttingBack = false;

@@ -15,10 +15,10 @@ import content as words
 
 #the order matters here, each file uses things from the ones before it
 THEME_SCRIPTS = {
-    "game": ["sprites", "world", "controls", "player", "draw", "main"],
-    "circuits": ["wires", "back", "parts", "main"],
-    "crochet": ["stitches", "name", "patterns", "scarf", "project", "loose-yarn", "yarn-ball", "swatch", "main"],
-    "plants": ["leaves", "flowers", "garden", "vine", "soil", "seeds", "night", "main"],
+    "game": ["sprites", "world", "controls", "player", "crochet-break", "secret", "draw", "main"],
+    "circuits": ["wires", "back", "parts", "secret", "main"],
+    "crochet": ["stitches", "name", "patterns", "scarf", "project", "loose-yarn", "yarn-ball", "swatch", "sewing", "secret", "main"],
+    "plants": ["leaves", "flowers", "garden", "vine", "soil", "seeds", "night", "secret", "main"],
 }
 
 #font name, weight, file
@@ -136,6 +136,11 @@ def pick_a_look(themes, current):
     return f'<div class="looks" role="group" aria-label="Pick a look"><b>Pick a look</b>{buttons}</div>'
 
 
+#four little pictures that light up when you find them
+def hunt_slots():
+    return f'<i class="slots" aria-hidden="true">{each(THEME_SCRIPTS, look_picture)}</i>'
+
+
 #the button after the contact links, it always offers the next theme in the list
 def next_look(themes, current):
     if len(themes) == 1:
@@ -144,6 +149,7 @@ def next_look(themes, current):
     return (
         f'<button class="next-look" data-theme="{theme}" data-from-top>'
         f"{look_picture(theme)}<span>{THEME_INVITES[theme]}</span></button>"
+        f'<p class="hunt">{hunt_slots()}<span></span></p>'
     )
 
 
@@ -153,7 +159,7 @@ def all_sections(themes, current):
     looks = pick_a_look(themes, current)
     again = next_look(themes, current)
     return {
-        "intro": f'<p class="who">{words.INTRO}</p><p class="now">{words.NOW}</p>{contact}{looks}',
+        "intro": f'<p class="who">{words.INTRO}</p><p class="now">{words.NOW}</p><div class="introline">{contact}{looks}</div>',
         "hi": highlights(),
         "work": experience(),
         "lead": leadership(),
@@ -248,6 +254,10 @@ def look_css(themes):
     return each(
         themes,
         lambda t: f'.look-{t}{{background-image:url({pack(f"assets/images/look-{t}.webp", "image/webp")})}}\n',
+    ) + (
+        #the character wears the scarf everywhere once you find everything
+        ".has-scarf .look-game{background-image:"
+        f'url({pack("assets/images/look-game-scarf.webp", "image/webp")})}}\n'
     )
 
 
@@ -260,6 +270,14 @@ def theme_picker(themes):
     return f'<div id="themes" role="group" aria-label="Theme"><span>Theme</span>{buttons}</div>'
 
 
+#the message for when you find something, its always on the page but stays invisible
+def toast():
+    return (
+        f'<div id="toast" role="status">{hunt_slots()}<p></p>'
+        '<button data-theme="game" data-from-top hidden>Go see</button></div>'
+    )
+
+
 def build_page(themes):
     parts = {
         "title": f"{words.NAME}, {words.JOB}",
@@ -270,7 +288,9 @@ def build_page(themes):
         "html": theme_html(themes[0], themes),
         "panels": each(words.PROJECTS, project_panel),
         "themes": ",\n".join(theme_script(theme, themes) for theme in themes),
+        "secrets": read("shared/secrets.js"),
         "switcher": read("shared/theme-switcher.js"),
+        "toast": toast(),
     }
     #all in one go so text inside one part never gets mixed up with another part
     return re.sub(r"{{(\w+)}}", lambda spot: parts[spot[1]], read("shared/page.html"))

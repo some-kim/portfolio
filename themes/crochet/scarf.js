@@ -3,7 +3,7 @@ const scarfBox = $('.scarf');
 const scarfCanvas = $('#scarf');
 const bands = $$('.band');
 let scarf;
-const totalRows = () => charts.length * (BAND_ROWS + 2) + 20;
+const totalRows = () => charts.length * (BAND_ROWS + 2) + tailRows();
 
 function buildScarf() {
   const width = scarfBox.clientWidth;
@@ -27,6 +27,9 @@ function sizeCanvas() {
 function stitchColour(row, col) {
   const band = Math.floor(row / (BAND_ROWS + 2));
   const bandRow = row % (BAND_ROWS + 2);
+  if (band >= 6 && sewn) {
+    return sewnColour(row - 6 * (BAND_ROWS + 2), col);
+  }
   if (band >= 6) {
     const tailRow = row - 6 * (BAND_ROWS + 2);
     return tailRow % 6 < 3 ? '#7a2243' : '#f3e3bf';
@@ -58,6 +61,8 @@ function drawScarf(now) {
   ctx.save();
   ctx.translate(0, scarf.pad);
   const done = Math.floor(rowsDone);
+  //the swatch slides up to the scarf before it gets sewn on
+  const slide = swatchSlide();
   const firstRow = Math.max(0, Math.floor(scrolled / stitchH) - 1);
   const lastRow = Math.min(Math.ceil(rows), Math.ceil((scrolled + height) / stitchH));
   for (let row = firstRow; row < lastRow && row <= done; row++) {
@@ -68,7 +73,7 @@ function drawScarf(now) {
         (col + 0.35 + (row % 2 ? 0.25 : -0.1)) * stitchW +
         Math.sin(row * 0.21) * stitchW * 0.16 +
         Math.sin(row * 0.057 + 1) * stitchW * 0.35;
-      let py = row * stitchH - scrolled;
+      let py = row * stitchH - scrolled + (row >= seamRow ? slide : 0);
       if (rippleAmount > 0.01) {
         const gapX = px - mouseX;
         const gapY = py + scrolled - mouseY;
@@ -85,7 +90,7 @@ function drawScarf(now) {
       placeStitch(ctx, px, py, stitchW, stitchH, stitchColour(row, col), stitchVariant(row, col));
     }
   }
-  //still knitting so show the hook, when its done show the fringe
+  //still growing so show the yarn its made from, when its done show the fringe
   if (rowsDone < rows - 0.01 || puttingBack) {
     const row = done;
     const pull = (rowsDone - done) * COLS;
@@ -107,15 +112,17 @@ function drawScarf(now) {
       b + stitchW * 16,
     );
     ctx.stroke();
-    drawHook(ctx, a, b, Math.max(0.5, stitchW / 15));
     ctx.restore();
   } else {
     ctx.globalAlpha = fringeAmount();
-    drawFringe(ctx, rows * stitchH - scrolled + stitchH * 0.5, 1, now);
+    drawFringe(ctx, rows * stitchH - scrolled + stitchH * 0.5 + slide, 1, now);
     ctx.globalAlpha = 1;
-    if (rowsGone < TAIL_ROWS) {
+    if (rowsGone < tailRows() && !sewing) {
       drawLooseYarn(ctx, rows, scrolled, now);
     }
+  }
+  if (sewn && rowsDone > seamRow + 2) {
+    drawSeam(ctx, seamRow * stitchH - scrolled);
   }
   if (scrolled < stitchW * 16) {
     drawFringe(ctx, -scrolled + stitchH * 0.1, -1, now);

@@ -27,6 +27,7 @@ function frame(now) {
     rippleAmount += ((hovering > 0 ? 1 : 0) - rippleAmount) * 0.07;
     mouseSpeed *= 0.9;
   }
+  updateHoodie();
   if (top < innerHeight) {
     drawScarf(now);
   }
