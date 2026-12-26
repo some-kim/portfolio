@@ -1,0 +1,346 @@
+/*the reading parts that look mostly the same in every theme*/
+.who {
+  text-wrap: balance;
+}
+.now {
+  margin-top: 0.7rem;
+  max-width: 34em;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+.sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: 1.4rem clamp(1.5rem, 4vw, 4rem);
+  scroll-margin-top: 4.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.sec ul {
+  list-style: none;
+  padding: 0;
+}
+.sec p,
+.sec li {
+  max-width: 62ch;
+}
+
+/*highlights*/
+.hi li {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 0.15rem 2rem;
+  padding: 0.85rem 0;
+  max-width: none;
+  align-items: baseline;
+}
+.hi li:first-child,
+.work article:first-of-type,
+.lead article:first-of-type {
+  padding-top: 0.2rem;
+}
+.hi li + li,
+.work article + article,
+.lead article + article,
+.honors li + li,
+.skills div + div,
+.more li + li {
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+.hi b {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.work article,
+.lead article {
+  padding: 1.1rem 0;
+}
+.sec h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.meta {
+  margin: 0.15rem 0 0.5rem;
+  opacity: 0.88;
+}
+
+/*the little square bullets*/
+.work li {
+  padding-left: 1.1rem;
+  text-indent: -1.1rem;
+}
+.work li:before {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: currentColor;
+  margin-right: 0.68rem;
+  vertical-align: 0.14em;
+}
+.work li + li {
+  margin-top: 0.3rem;
+}
+.honors li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  max-width: 46rem;
+}
+.honors span {
+  white-space: nowrap;
+}
+.more li,
+.skills div {
+  padding: 0.6rem 0;
+}
+.more a {
+  font-weight: 700;
+}
+.skills b {
+  display: block;
+}
+.contact .go {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/*the bar at the top, each theme sets its own colours for it*/
+#bar {
+  position: fixed;
+  z-index: 8;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  padding: 0.45rem clamp(0.8rem, 2.5vw, 2rem);
+  background: var(--bar, #1d2433);
+  color: var(--barink, #fff);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+#bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+#bar nav a {
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+#bar nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+#themes {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+}
+#themes button {
+  padding: 0.25rem 0.7rem;
+}
+#themes button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#themes button[aria-pressed="true"] {
+  background: var(--barink, #fff);
+  color: var(--bar, #1d2433);
+}
+#themes span {
+  margin-right: 0.5rem;
+  opacity: 0.85;
+}
+#themes button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/*the theme pictures, build.py adds the actual images*/
+.look {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/*pick a look in the intro*/
+.looks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+.looks b {
+  font-weight: 700;
+}
+.looks button,
+.next-look {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.looks .look {
+  width: 2.75rem;
+  height: 2.75rem;
+  transition: transform 0.2s;
+}
+.looks button:hover .look,
+.next-look:hover .look {
+  transform: translateY(-4px) rotate(-4deg);
+}
+.looks button:hover span,
+.next-look span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.looks button[aria-pressed="true"] span {
+  font-weight: 700;
+  box-shadow: 0 3px 0 currentColor;
+}
+
+/*the button after the contact links*/
+.next-look {
+  margin-top: 1.6rem;
+  gap: 0.9rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.next-look .look {
+  width: 4rem;
+  height: 4rem;
+  transition: transform 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .looks .look,
+  .next-look .look {
+    transition: none;
+  }
+}
+
+/*covers everything while the theme changes*/
+#cover {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  display: none;
+}
+@media (max-width: 60rem) {
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .hi li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*phones only get the theme buttons*/
+@media (max-width: 46rem) {
+  #bar:not(:has(#themes)) {
+    display: none;
+  }
+  #bar nav,
+  #themes span {
+    display: none;
+  }
+  /*this fixes the bar being too wide on 375px phones*/
+  #bar {
+    padding-inline: 0.4rem;
+  }
+  #themes {
+    margin: 0;
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+  #themes button {
+    padding: 0.35rem 0.3rem;
+    gap: 0.25rem;
+  }
+  #themes .look {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  /*the label gets its own line so the four pictures fit in a row*/
+  .looks b {
+    width: 100%;
+  }
+  .looks {
+    justify-content: space-between;
+    max-width: 24rem;
+    gap: 0.5rem;
+  }
+  .looks button {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+/*tiny phones dont have room for pictures and names in the bar*/
+@media (max-width: 23rem) {
+  #themes .look {
+    display: none;
+  }
+}
+.hi b,
+.sec h3 {
+  text-wrap: balance;
+}
+.sec li,
+.sec p {
+  text-wrap: pretty;
+}
+
+/*this fixes the menu being too wide on tablets and making the page scroll sideways*/
+@media (max-width: 66rem) {
+  #bar:has(#themes) nav {
+    display: none;
+  }
+  #bar:has(#themes) #themes {
+    margin-left: auto;
+  }
+}
+
+/*bigger tap areas on phones and tablets, the padding doesnt move anything around*/
+@media (pointer: coarse) {
+  .go a,
+  .more a {
+    padding-block: 0.6rem;
+  }
+  h3 button {
+    position: relative;
+  }
+  h3 button::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.4rem;
+  }
+  #themes button {
+    min-height: 2.75rem;
+  }
+}

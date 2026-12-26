@@ -1,0 +1,358 @@
+/*crochet theme*/
+body {
+  background: #dfe5e6;
+  color: #3b1730;
+  font:
+    400 1.1875rem/1.5 "Zilla Slab",
+    Rockwell,
+    serif;
+  overflow-x: hidden;
+}
+#name {
+  width: 100%;
+}
+.lede {
+  line-height: 1.25;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 8vw, 8rem) 0;
+  text-wrap: balance;
+  max-width: none;
+  font-size: inherit;
+}
+main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  gap: clamp(1rem, 7vw, 7rem);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 8vw, 8rem) 3rem;
+  padding-top: clamp(9rem, 17vw, 15rem);
+  padding-bottom: 4rem;
+}
+
+/*the scarf goes on the left and the words go next to it*/
+.scarf {
+  touch-action: pan-y;
+  position: relative;
+  cursor: pointer;
+}
+#scarf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /*this fixes the see through end of the scarf blocking clicks on the contact links*/
+  pointer-events: none;
+}
+.band {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 27rem;
+}
+.band h3 {
+  font-size: clamp(1.35rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.band p {
+  margin-top: 0.7rem;
+  line-height: 1.35;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+.band .small {
+  font-size: 1.0625rem;
+  color: #744561;
+}
+.band button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  font-weight: 700;
+}
+.panel {
+  background: #dfe5e6;
+  color: #3b1730;
+}
+.panel .p,
+.panel li {
+  max-width: 46ch;
+}
+.dim {
+  color: #744561;
+}
+.close {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.panel-in {
+  max-width: none;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 8vw, 8rem);
+}
+.panel .cols,
+.panel .cols.solo {
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  margin-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/*the piece of scarf on an open project*/
+.swatch {
+  width: 100%;
+  aspect-ratio: 1/0.8;
+}
+.panel .shots {
+  grid-column: 2;
+  max-width: 32rem;
+  padding: 0;
+  gap: 1rem;
+}
+.shots img {
+  outline: 0;
+}
+@media (max-width: 46rem) {
+  .panel .cols,
+  .panel .cols.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel .shots {
+    grid-column: 1;
+  }
+  main {
+    padding-top: 6.5rem;
+  }
+}
+.panel h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+  overflow-wrap: normal;
+}
+
+:root {
+  --bar: #3b1730;
+  --barink: #f8e3b0;
+}
+header {
+  padding-top: 2.3rem;
+}
+.lede .who {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+.page {
+  padding: 0 clamp(1rem, 8vw, 8rem);
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.last {
+  margin-top: 0;
+  padding-bottom: 5rem;
+}
+.sec {
+  font-size: 1.25rem;
+}
+.sec h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  line-height: 1.05;
+}
+.sec h3,
+.hi b {
+  font-size: 1.55rem;
+}
+.meta {
+  color: #744561;
+  opacity: 1;
+}
+.band .win {
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+.about .sec {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.about p,
+.about li {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.35;
+}
+#projects {
+  scroll-margin-top: -3rem;
+}
+.lede .now {
+  text-wrap: pretty;
+}
+/*the loose yarn at the end of the scarf*/
+#pull {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  touch-action: none;
+  visibility: hidden;
+}
+#pull.ready {
+  visibility: visible;
+}
+
+/*the swatch you can draw on*/
+#maker {
+  scroll-margin-top: 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 7vw, 7rem);
+  align-items: center;
+  padding: 0 clamp(1rem, 8vw, 8rem) clamp(3rem, 6vw, 5rem);
+}
+#maker[hidden] {
+  display: none;
+}
+#maker h2,
+.ball h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  line-height: 1.05;
+}
+#maker p {
+  margin-top: 0.7rem;
+  font-size: 1.25rem;
+}
+#chart {
+  width: 100%;
+  aspect-ratio: 21 / 13.4;
+  touch-action: none;
+  cursor: crosshair;
+}
+#yarns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.2rem;
+  max-width: 21rem;
+  margin-top: 1.2rem;
+}
+#yarns button {
+  padding: 3px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+#yarns button[aria-pressed="true"] {
+  border-color: #3b1730;
+}
+#yarns canvas {
+  width: 100%;
+  height: auto;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+#maker .btns {
+  margin-top: 1.2rem;
+}
+.btns button,
+#windup {
+  padding: 0.6rem 1.1rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  background: #3b1730;
+  color: #f8e3b0;
+}
+.btns button:hover {
+  background: #a3325f;
+}
+
+/*the floor the ball rolls on*/
+.ball {
+  background: #3b1730;
+  color: #f8e3b0;
+}
+.ball > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 8vw, 8rem) 0;
+}
+#windup {
+  background: #f8e3b0;
+  color: #3b1730;
+}
+#windup:hover {
+  background: #fff;
+}
+#ballfloor {
+  width: 100%;
+  height: clamp(16rem, 48vh, 26rem);
+  touch-action: pan-y;
+  cursor: grab;
+}
+@media (max-width: 40rem) {
+  #maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main {
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+  .band .small {
+    font-size: 1rem;
+  }
+  .band h3 {
+    font-size: clamp(1rem, 4.9vw, 1.35rem);
+  }
+  .band:not(.about) .small {
+    display: none;
+  }
+  .band p {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .about {
+    justify-content: start;
+    padding-top: 0;
+  }
+  header {
+    padding-top: 2.7rem;
+  }
+  .band .win {
+    display: none;
+  }
+}
+
+/*this fixes project text running into each other on tablets*/
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+  /*this fixes the swatch buttons getting squished off the side*/
+  #maker {
+    grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
+    gap: 2rem;
+    padding-inline: 2rem;
+  }
+  main {
+    grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
+    gap: 2rem;
+    padding-inline: 2rem;
+  }
+  .band h3 {
+    font-size: 1.6rem;
+  }
+  .band p {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-top: 0.35rem;
+  }
+  .band .small {
+    display: none;
+  }
+}

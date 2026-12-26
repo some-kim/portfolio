@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--this file is made by build.py so dont edit index.html, change the files in content or themes instead-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{summary}}">
+    <style>{{fonts}}</style>
+    <style id="theme-css">{{css}}</style>
+  </head>
+  <body>
+    <div id="bar">
+      <nav aria-label="Sections">
+        <a href="#highlights">Highlights</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      {{picker}}
+    </div>
+    <!--the current theme goes in root and gets swapped out when you pick another one-->
+    <div id="root"><div id="site">{{html}}</div>{{panels}}</div>
+    <!--covers the screen while the themes swap-->
+    <canvas id="cover" aria-hidden="true"></canvas>
+    <script>
+const THEMES = {
+{{themes}}
+};
+{{switcher}}
+    </script>
+  </body>
+</html>

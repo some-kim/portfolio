@@ -1,0 +1,324 @@
+/*video game theme*/
+body {
+  background: #a9dcd3;
+  color: #1d2433;
+  font:
+    400 1.0625rem/1.5 B612,
+    Verdana,
+    sans-serif;
+  overflow-x: hidden;
+}
+#world {
+  position: relative;
+  width: 100%;
+}
+#cv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  transform-origin: 0 0;
+}
+
+/*the pixel font runs small so these need to be bigger*/
+.looks button {
+  font-size: 1.4rem;
+}
+.looks button[aria-pressed="true"] span,
+.next-look {
+  font-weight: 400;
+}
+.next-look {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 1.2rem;
+}
+#play {
+  background: #d8412f;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.5rem 1.5rem 0.6rem;
+  box-shadow: 0 6px 0 #8e2419;
+}
+#play:hover {
+  background: #e95440;
+}
+#play:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #8e2419;
+}
+#snd {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-size: 1.5rem;
+}
+#how {
+  margin-top: 0.9rem;
+  margin: 0;
+}
+.room {
+  position: absolute;
+  color: #fff;
+}
+.room .small {
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
+}
+.r2,
+.r4 {
+  color: #16342f;
+}
+:focus-visible {
+  outline: 4px solid #ffd447;
+  outline-offset: 4px;
+}
+
+/*the item bag and the messages*/
+#hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  pointer-events: none;
+}
+#hud[hidden],
+#pad[hidden] {
+  display: none;
+}
+#bag {
+  image-rendering: pixelated;
+  background: #1d2433;
+  height: 44px;
+  width: auto;
+}
+#say {
+  background: #1d2433;
+  color: #fff;
+  padding: 0.45rem 0.9rem 0.5rem;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+#say:empty {
+  display: none;
+}
+
+/*buttons for phones*/
+#pad {
+  position: fixed;
+  inset: auto 0.8rem 0.8rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.6rem;
+  touch-action: none;
+}
+#pad button {
+  width: 3.7rem;
+  height: 3.7rem;
+  background: #1d2433;
+  color: #fff;
+  font-size: 1.7rem;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#pad button:nth-child(3) {
+  margin-left: auto;
+}
+@media (pointer: fine) {
+  #pad {
+    display: none;
+  }
+}
+.panel {
+  background: #1d2433;
+  color: #fff;
+}
+.panel h2 {
+  font-weight: 400;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+}
+.dim {
+  color: #ffd447;
+}
+.close {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-size: 1.6rem;
+}
+.panel ul {
+  list-style: square;
+}
+@media (max-width: 52rem) {
+  .room .small {
+    display: none;
+  }
+  #hero {
+    width: calc(100% - 2rem);
+  }
+}
+@media (pointer: coarse) {
+  /*up top so it isnt covering the player*/
+  #hud {
+    inset: 3.6rem 0 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.8rem;
+  }
+  #hud:has(#say:empty) {
+    display: none;
+  }
+}
+
+:root {
+  --bar: #1d2433;
+  --barink: #fff;
+}
+#bar,
+h2,
+h3,
+button,
+.hi b,
+.who,
+#say {
+  font-family: "Jersey 15", monospace;
+  font-weight: 400;
+}
+#bar {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+#hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: clamp(1.2rem, 4vw, 3.4rem) 0 0;
+  padding-top: clamp(4.2rem, 6vw, 5.4rem);
+  width: min(92%, 46rem);
+}
+#hero > p:first-of-type {
+  max-width: none;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+}
+#hero .now {
+  font-size: 1.125rem;
+  max-width: 36em;
+}
+
+/*the floors with regular text*/
+.floor {
+  position: absolute;
+  color: #1d2433;
+}
+.floor[data-floor="lead"] {
+  color: #fff;
+}
+.floor[data-floor="end"] {
+  display: grid;
+  gap: 2.6rem;
+}
+.sec {
+  font-size: 1.0625rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr);
+}
+.sec h2 {
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  line-height: 0.95;
+}
+.sec h3,
+.hi b {
+  font-size: 1.75rem;
+  line-height: 1.05;
+}
+.hi li {
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  padding: 0.6rem 0;
+}
+.work article,
+.lead article {
+  padding: 0.8rem 0;
+}
+
+/*the project rooms*/
+.room h3 {
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 0.95;
+  margin-bottom: 0.4rem;
+}
+.room h3 button {
+  line-height: 0.95;
+}
+.room h3 button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.12em;
+}
+.room p,
+.room .small {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.room .win {
+  font-weight: 700;
+}
+#projects {
+  position: absolute;
+  scroll-margin-top: 3rem;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+.panel .p,
+.panel li {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 56ch;
+}
+.panel .close {
+  font-size: 1.6rem;
+}
+@media (max-width: 60rem) {
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hi li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 52rem) {
+  .room p {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .sec {
+    font-size: 1rem;
+  }
+  .sec h3,
+  .hi b {
+    font-size: 1.55rem;
+  }
+  #hero .now {
+    font-size: 1rem;
+  }
+  #hero {
+    padding-top: 3.6rem;
+  }
+  #hero .go {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,394 @@
+/*plants theme*/
+body {
+  background: #cfe0c3;
+  color: #17331f;
+  font:
+    450 1.1875rem/1.5 Piazzolla,
+    Georgia,
+    serif;
+}
+h2 {
+  font-weight: 650;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero {
+  position: relative;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  padding-top: 3.2rem;
+}
+.hero p {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1.25;
+  max-width: 24ch;
+  text-wrap: balance;
+  margin-top: 0;
+}
+.intro {
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+.intro p {
+  max-width: 40ch;
+}
+
+/*all six plants in a row*/
+.bed {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  overflow: hidden;
+  padding: 0 clamp(1rem, 3vw, 3rem);
+}
+.plot {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  outline-offset: -4px;
+}
+
+/*wider than its spot so leaves can hang over the plant next to it*/
+.plot canvas {
+  width: 198%;
+  margin: 0 -49%;
+  pointer-events: none;
+  height: clamp(20rem, 62vh, 36rem);
+}
+.tag {
+  flex: 1;
+  background: #5a3524;
+  color: #f6ead2;
+  margin: 0 -1px;
+  padding: 1.4rem 0.9rem 1.5rem;
+  display: block;
+  position: relative;
+}
+.tag b {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.tag span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.35;
+  margin: 0.4rem 0 0.5rem;
+}
+.tag small {
+  font-size: 0.9375rem;
+  color: #dcbd98;
+}
+.plot:first-child .tag {
+  margin-left: -2rem;
+  padding-left: 2.6rem;
+}
+.plot:last-child .tag {
+  margin-right: -2rem;
+  padding-right: 2.6rem;
+}
+.plot:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/*underground*/
+.soil {
+  position: relative;
+  background: #5a3524;
+  color: #f6ead2;
+}
+#roots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: clamp(11rem, 20vw, 17rem);
+}
+.under {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  padding: clamp(11rem, 20vw, 18rem) clamp(1.25rem, 5vw, 5rem) 5rem;
+  max-width: 90rem;
+  margin: auto;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  font-weight: 650;
+  font-size: 1.3rem;
+}
+.panel {
+  background: #f3d3dc;
+  color: #3a1526;
+}
+.panel .p,
+.panel li {
+  max-width: 46ch;
+}
+.dim {
+  color: #7a3e56;
+}
+.close {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+}
+.shots img {
+  border-radius: 14px;
+}
+@media (max-width: 60rem) {
+  .bed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+    padding: 0;
+  }
+  .plot canvas {
+    height: 20rem;
+  }
+  .plot:nth-child(n) .tag {
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.4rem;
+  }
+  .intro,
+  .under {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #vine {
+    height: 29vw;
+    margin-top: 3rem;
+  }
+  .hero p {
+    margin-top: 1.5rem;
+  }
+}
+@media (max-width: 30rem) {
+  .tag b {
+    font-size: 1.12rem;
+  }
+  .plot:nth-child(n) .tag {
+    padding-inline: 0.9rem 0.5rem;
+  }
+}
+@media (min-width: 60.01rem) {
+  .plot:first-child .tag {
+    margin-left: -4rem;
+    padding-left: 4.9rem;
+  }
+  .plot:last-child .tag {
+    margin-right: -4rem;
+    padding-right: 4.6rem;
+  }
+}
+.bedwrap {
+  position: relative;
+}
+#turf {
+  position: absolute;
+  left: 0;
+  top: calc(clamp(20rem, 62vh, 36rem) - 34px);
+  width: 100%;
+  height: 36px;
+  z-index: 2;
+  pointer-events: none;
+}
+@media (max-width: 60rem) {
+  #turf {
+    display: none;
+  }
+}
+.panel .big {
+  width: 100%;
+  height: min(72vh, 38rem);
+  min-height: 22rem;
+}
+.panel .cols.solo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.panel .cols:not(.solo) .big {
+  display: none;
+}
+@media (max-width: 46rem) {
+  .panel .cols.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.panel h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+  overflow-wrap: normal;
+}
+
+:root {
+  --bar: #17331f;
+  --barink: #f6ead2;
+}
+#vine {
+  width: 100%;
+  height: 15vw;
+  margin-top: 2vw;
+}
+.hero .who {
+  margin-top: 1.2vw;
+  max-width: 30ch;
+}
+.hero .now {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 44em;
+  margin-top: 0.8rem;
+  text-wrap: pretty;
+}
+.hero .go {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  max-width: none;
+  line-height: 1.4;
+}
+.page {
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.garden {
+  scroll-margin-top: -2rem;
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.tag .win {
+  font-weight: 650;
+  color: #f2cf8a;
+}
+.sec {
+  font-size: 1.25rem;
+}
+.sec h3,
+.hi b {
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+.under {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: clamp(11rem, 20vw, 17rem);
+  margin-top: 0;
+  padding-bottom: 5rem;
+}
+.under p {
+  margin-top: 0;
+  max-width: 62ch;
+}
+.under .meta {
+  margin: 0.1rem 0 0.4rem;
+  color: #ecd3ad;
+  opacity: 1;
+}
+@media (max-width: 43.75rem) {
+  #vine {
+    height: 50vw;
+    margin-top: 0.6rem;
+  }
+  .hero .who {
+    margin-top: 0.8rem;
+  }
+}
+
+/*the patch at the bottom where you plant things*/
+#patch {
+  width: 100%;
+  height: clamp(26rem, 68vh, 38rem);
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.under .btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  margin-top: 1rem;
+}
+.btns button:not(.sky) {
+  padding: 0.6rem 1.1rem;
+  font-weight: 650;
+  background: #f2cf8a;
+  color: #3a1f12;
+}
+.btns button:not(.sky):hover {
+  background: #ffe3ac;
+}
+
+/*the sun and moon button*/
+.sky {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.intro .sky {
+  margin-top: 0.4rem;
+}
+.sky i {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  box-shadow: inset -0.5rem -0.15rem 0 0.05rem #f2cf8a;
+  transform: rotate(-20deg);
+}
+.intro .sky i {
+  box-shadow: inset -0.5rem -0.15rem 0 0.05rem #17331f;
+}
+.night .sky i {
+  background: #f2cf8a;
+  box-shadow: 0 0 0 4px #f2cf8a55;
+}
+
+/*night time, the fireflies go behind the words so you can still read*/
+#flies {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+.night #flies {
+  display: block;
+}
+body {
+  transition:
+    background-color 0.9s,
+    color 0.9s;
+}
+body.night {
+  background: #1a2c49;
+  color: #eef0d5;
+}
+#vine,
+.plot canvas,
+#turf {
+  transition: filter 0.9s;
+}
+.night .plot canvas,
+.night #turf {
+  filter: brightness(0.72) saturate(0.8);
+}
+.night #vine {
+  filter: brightness(1.7) saturate(0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  #vine,
+  .plot canvas,
+  #turf {
+    transition: none;
+  }
+}

@@ -1,0 +1,77 @@
+<!--anything in double curly brackets gets filled in by build.py-->
+<div class="flip">
+  <div class="board" id="front">
+    <canvas id="copper" aria-hidden="true"></canvas>
+    <svg id="bus" aria-hidden="true"></svg>
+    <header data-sec="top">
+      <h1 class="sr">Kimone Walker</h1>
+      <svg id="name" aria-hidden="true"></svg>
+      <div class="hrow">
+        <div class="introbox">{{intro}}</div>
+        <button class="power" data-flip aria-label="Switch work mode off and see the other side">
+          <span class="rocker">
+            <i>on</i>
+            <i>off</i>
+          </span>
+          <span class="lbl">Work mode</span>
+        </button>
+      </div>
+    </header>
+    <div class="page">{{hi}}{{work}}</div>
+    <main id="projects" data-sec="projects">
+      <h2 class="ptitle">Projects</h2>
+      <!--this part repeats for every project-->
+      <!--card-->
+      <article class="part k{i}" data-part="{i}">
+        <button class="chip" data-open="{id}" aria-label="Open {name}">
+          <canvas data-mod="{i}" aria-hidden="true"></canvas>
+          <i class="led"></i>
+        </button>
+        <div class="silk">
+          <h3>{name}</h3>
+          <p class="line">{line}</p>
+          <p class="win">{win}</p>
+          <p>{kind}, {when}</p>
+        </div>
+      </article>
+      <!--/card-->
+    </main>
+    <div class="page">{{lead}}{{more}}{{honors}}{{skills}}</div>
+    <footer id="contact" data-sec="contact">
+      <h2 class="sr">Contact</h2>
+      {{links}}
+    </footer>
+    <div class="page again">{{next}}</div>
+  </div>
+  <div class="board" id="back" inert>
+    <canvas id="copper2" aria-hidden="true"></canvas>
+    <div class="bk">
+      <div class="btop">
+        <h2 tabindex="-1">Off the clock</h2>
+        <button class="power" data-flip aria-label="Switch work mode back on">
+          <span class="rocker">
+            <i>on</i>
+            <i>off</i>
+          </span>
+          <span class="lbl">Work mode</span>
+        </button>
+      </div>
+      <div class="toy">
+        <canvas
+          id="matrix"
+          role="img"
+          aria-label="A grid of lights running Conway’s Game of Life"
+        ></canvas>
+        <div class="silk">
+          <p class="line">Still running on the backup battery.</p>
+          <p>It’s Conway’s Game of Life. Draw on the lights and see what survives.</p>
+          <p class="btns">
+            <button id="glider">Drop a glider</button>
+            <button id="clear">Clear</button>
+          </p>
+        </div>
+      </div>
+      <p class="hob">{{hobbies}}</p>
+    </div>
+  </div>
+</div>

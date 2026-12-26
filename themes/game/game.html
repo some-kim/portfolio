@@ -1,0 +1,37 @@
+<!--anything in double curly brackets gets filled in by build.py-->
+<div id="world">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <header id="hero" data-sec="top">
+    <h1 class="sr">Kimone Walker</h1>
+    {{intro}}
+    <div class="ctl">
+      <button id="play">Play</button>
+      <button id="snd" aria-pressed="false">Sound is off</button>
+      <p id="how">Arrow keys or WASD to walk, jump and climb. Or just scroll.</p>
+    </div>
+  </header>
+  <div class="floor" data-floor="hi">{{hi}}</div>
+  <div class="floor" data-floor="work">{{work}}</div>
+  <div id="projects" data-sec="projects"><h2 class="sr">Projects</h2></div>
+  <!--this part repeats for every project-->
+  <!--card-->
+  <section class="room r{i}" data-room="{i}">
+    <h3><button data-open="{id}">{name}</button></h3>
+    <p>{line}</p>
+    <p class="win">{win}</p>
+    <p class="small">{kind}, {when}</p>
+  </section>
+  <!--/card-->
+  <div class="floor" data-floor="lead">{{lead}}</div>
+  <div class="floor" data-floor="end">{{more}}{{honors}}{{skills}}{{contact}}</div>
+</div>
+<div id="hud" hidden>
+  <canvas id="bag" role="img" aria-label="Items found"></canvas>
+  <p id="say" role="status"></p>
+</div>
+<div id="pad" hidden>
+  <button data-k="left" aria-label="Walk left">◀</button>
+  <button data-k="right" aria-label="Walk right">▶</button>
+  <button data-k="down" aria-label="Climb down">▼</button>
+  <button data-k="up" aria-label="Jump, climb or open door">▲</button>
+</div>
