@@ -81,22 +81,25 @@ function addSecret(place, parent, drawing) {
 }
 
 //the two colours you used most in your swatch, or purple and green if you didnt make one
-//cream and gold get skipped, this fixes the scarf looking like skin
-const PURPLE_AND_GREEN = ['#6f3fa8', '#7ccf5a'];
-const LOOKS_LIKE_SKIN = ['#f3e3bf', '#e9a92f'];
+const PURPLE = '#6f3fa8';
+const LIGHT_GREEN = '#7ccf5a';
+//cream gets skipped, this fixes the yarn looking like skin
+const CREAM = '#f3e3bf';
 
-function scarfColours() {
+function swatchColours() {
+  const counts = {};
   try {
-    const counts = {};
-    JSON.parse(localStorage.getItem('swatch'))
-      .flat()
-      .forEach((colour) => (counts[colour] = (counts[colour] || 0) + 1));
-    const top = Object.keys(counts)
-      .filter((colour) => !LOOKS_LIKE_SKIN.includes(colour))
-      .sort((a, b) => counts[b] - counts[a]);
-    if (top.length > 1 && top.every((colour) => /^#[0-9a-f]{6}$/.test(colour))) {
-      return top.slice(0, 2);
+    for (const colour of JSON.parse(localStorage.getItem('swatch')).flat()) {
+      if (colour !== CREAM && /^#[0-9a-f]{6}$/.test(colour)) {
+        counts[colour] = (counts[colour] || 0) + 1;
+      }
     }
   } catch {}
-  return PURPLE_AND_GREEN;
+  const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  if (top.length === 1) {
+    //stripes need two colours, purple goes with gold and green, light green goes with the rest
+    const isLight = ['#e9a92f', '#5d7a3a'].includes(top[0]);
+    return [top[0], isLight ? PURPLE : LIGHT_GREEN];
+  }
+  return top.length ? top.slice(0, 2) : [PURPLE, LIGHT_GREEN];
 }

@@ -298,7 +298,8 @@ function draw() {
         Math.round(me.y) - 18 + squash - bob + (pose === 'sit' ? 1 : 0),
         me.face,
         Math.abs(me.vx) * 1.6,
-        pose === 'sit' ? 5 : 6,
+        //no tail while sitting, this fixes the scarf and the blanket turning into one blob
+        pose === 'sit' ? 0 : 6,
       );
     }
   }

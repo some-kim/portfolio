@@ -117,6 +117,48 @@ async function tryCrochet(browser, kind) {
   console.log('crochet with', kind, 'done');
 }
 
+//the scarf should only move when the mouse is on it, even after scrolling
+async function tryRipple(browser) {
+  const { page, problem } = await start(browser, 'crochet', 'mouse');
+  await page.evaluate(() => {
+    const top = document.querySelector('.scarf').getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top - 100, behavior: 'instant' });
+  });
+  await page.waitForTimeout(4500);
+  const box = await page.locator('.scarf').boundingBox();
+  const isMoving = () =>
+    page.evaluate(async () => {
+      const canvas = document.querySelector('#scarf');
+      //only the strip right under the mouse, which is always 450 down
+      const strip = 450 - 40 - canvas.getBoundingClientRect().top;
+      const look = () =>
+        canvas.getContext('2d').getImageData(0, strip, canvas.width, 80).data;
+      const before = look();
+      await new Promise((done) => setTimeout(done, 250));
+      const changed = look().filter((value, i) => Math.abs(value - before[i]) > 12).length;
+      //a few dots can still be settling down so it has to be more than that
+      return changed / before.length > 0.04;
+    });
+  const check = async (where, x, wanted, scroll = 0) => {
+    await page.mouse.move(x, 450, { steps: 4 });
+    if (scroll) {
+      await page.mouse.wheel(0, scroll);
+    }
+    await page.waitForTimeout(2200);
+    if ((await isMoving()) !== wanted) {
+      problem(`scarf ${wanted ? 'didnt ripple' : 'moved by itself'} with the mouse ${where}`);
+    }
+  };
+  const onScarf = box.x + box.width / 2;
+  const onWords = box.x + box.width + 150;
+  await check('on the words', onWords, false);
+  await check('on the scarf', onScarf, true);
+  await check('on the scarf after scrolling', onScarf, true, 400);
+  await check('back on the words', onWords, false);
+  await check('on the words after scrolling', onWords, false, 300);
+  console.log('scarf ripple done');
+}
+
 async function tryPlants(browser, kind) {
   const { page, problem, press, pressAt } = await start(browser, 'plants', kind);
   const count = () =>
@@ -192,6 +234,7 @@ async function tryPlants(browser, kind) {
     tryCrochet(browser, kind),
     tryPlants(browser, kind),
   ]);
+  jobs.push(tryRipple(browser));
   for (const job of await Promise.allSettled(jobs)) {
     if (job.status === 'rejected') {
       problems.push(String(job.reason).slice(0, 400));

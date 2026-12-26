@@ -8,7 +8,8 @@ function frame(now) {
   if (nameCloth.done < nameCloth.cols * nameCloth.rows) {
     knitName(reducedMotion ? 1 : clamp((now - startTime) / 3400));
   }
-  const top = scarfBox.getBoundingClientRect().top;
+  const box = scarfBox.getBoundingClientRect();
+  const top = box.top;
   rowsWanted = clamp((innerHeight * 0.86 - top) / scarf.stitchH, 0, scarf.rows);
   //this fixes the scarf never finishing on tall screens, at the bottom of the page we just finish it
   if (scrollY + innerHeight > document.documentElement.scrollHeight - 30) {
@@ -24,7 +25,8 @@ function frame(now) {
     rowsDone = scarf.rows - rowsGone;
   }
   if (!reducedMotion) {
-    rippleAmount += ((hovering > 0 ? 1 : 0) - rippleAmount) * 0.07;
+    findMouse(box);
+    rippleAmount += ((hovering ? 1 : 0) - rippleAmount) * 0.07;
     mouseSpeed *= 0.9;
   }
   updateHoodie();

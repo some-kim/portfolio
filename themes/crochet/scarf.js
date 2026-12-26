@@ -42,7 +42,7 @@ function stitchColour(row, col) {
 
 let rowsDone = 0;
 let rowsWanted = 0;
-let hovering = -1;
+let hovering = false;
 let mouseX = -1;
 let mouseY = -1;
 let mouseSpeed = 0;
@@ -273,24 +273,33 @@ const bandAt = (event) => {
   return Math.floor(y / scarf.stitchH / (BAND_ROWS + 2));
 };
 
-//the scarf ripples where your mouse is
-scarfBox.addEventListener('pointermove', (e) => {
-  const r = scarfBox.getBoundingClientRect();
-  mouseX = e.clientX - r.left;
-  mouseY = e.clientY - r.top;
-  mouseSpeed = clamp(mouseSpeed + e.movementX * 0.25, -14, 14);
-  hovering = 1;
+//remembers where the mouse is on the screen, null when its gone
+let mouse = null;
+addEventListener('pointermove', (e) => {
+  mouse = [e.clientX, e.clientY];
+  if (hovering) {
+    mouseSpeed = clamp(mouseSpeed + e.movementX * 0.25, -14, 14);
+  }
+});
+//no relatedTarget means it left the window or you lifted your finger
+addEventListener('pointerout', (e) => {
+  if (!e.relatedTarget) {
+    mouse = null;
+  }
 });
 
-scarfBox.addEventListener('pointerleave', () => (hovering = -1));
-bands.slice(0, 6).forEach((b, i) =>
-  b.addEventListener('pointerenter', () => {
-    mouseX = scarf.width * 0.55;
-    mouseY = (i + 0.5) * (BAND_ROWS + 2) * scarf.stitchH;
-    hovering = 1;
-    b.onpointerleave = () => (hovering = -1);
-  }),
-);
+//the scarf ripples where your mouse is, only if its really on the stitches
+//this runs every frame, this fixes the ripple getting left behind when you scroll
+function findMouse(box) {
+  const x = mouse ? mouse[0] - box.left : -1;
+  const y = mouse ? mouse[1] - box.top : -1;
+  hovering = x >= 0 && x <= box.width && y >= 0 && y <= rowsDone * scarf.stitchH;
+  //keeps the last spot when you leave so it calms down there
+  if (hovering) {
+    mouseX = x;
+    mouseY = y;
+  }
+}
 
 scarfBox.addEventListener('click', (e) => {
   const b = $$('[data-open]')[bandAt(e)];

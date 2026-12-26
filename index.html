@@ -2764,7 +2764,7 @@ function updateRooms() {
 
 //if you leave the player alone they sit down and crochet until you move again
 const SIT_AFTER = 8 * 60;
-const yarnColours = scarfColours();
+const yarnColours = swatchColours();
 
 const isCrocheting = () => player.idle > SIT_AFTER;
 
@@ -2802,7 +2802,7 @@ function drawCrochetBreak(ctx) {
   for (let row = 0; row < tall; row++) {
     //only the part on their lap gets wide, the top stays between their hands
     const width = row < 2 ? 6 : Math.min(wide, 12);
-    dot(PURPLE_AND_GREEN[row % 2], 7 - width / 2, 13 + row, width);
+    dot(yarnColours[row % 2], 7 - width / 2, 13 + row, width);
   }
   //both hands and the hook stay low, this fixes it looking like theyre smoking
   const poke = clock % 24 < 12 ? 0 : 1;
@@ -3177,7 +3177,8 @@ function draw() {
         Math.round(me.y) - 18 + squash - bob + (pose === 'sit' ? 1 : 0),
         me.face,
         Math.abs(me.vx) * 1.6,
-        pose === 'sit' ? 5 : 6,
+        //no tail while sitting, this fixes the scarf and the blanket turning into one blob
+        pose === 'sit' ? 0 : 6,
       );
     }
   }
@@ -5571,7 +5572,7 @@ function stitchColour(row, col) {
 
 let rowsDone = 0;
 let rowsWanted = 0;
-let hovering = -1;
+let hovering = false;
 let mouseX = -1;
 let mouseY = -1;
 let mouseSpeed = 0;
@@ -5802,24 +5803,33 @@ const bandAt = (event) => {
   return Math.floor(y / scarf.stitchH / (BAND_ROWS + 2));
 };
 
-//the scarf ripples where your mouse is
-scarfBox.addEventListener('pointermove', (e) => {
-  const r = scarfBox.getBoundingClientRect();
-  mouseX = e.clientX - r.left;
-  mouseY = e.clientY - r.top;
-  mouseSpeed = clamp(mouseSpeed + e.movementX * 0.25, -14, 14);
-  hovering = 1;
+//remembers where the mouse is on the screen, null when its gone
+let mouse = null;
+addEventListener('pointermove', (e) => {
+  mouse = [e.clientX, e.clientY];
+  if (hovering) {
+    mouseSpeed = clamp(mouseSpeed + e.movementX * 0.25, -14, 14);
+  }
+});
+//no relatedTarget means it left the window or you lifted your finger
+addEventListener('pointerout', (e) => {
+  if (!e.relatedTarget) {
+    mouse = null;
+  }
 });
 
-scarfBox.addEventListener('pointerleave', () => (hovering = -1));
-bands.slice(0, 6).forEach((b, i) =>
-  b.addEventListener('pointerenter', () => {
-    mouseX = scarf.width * 0.55;
-    mouseY = (i + 0.5) * (BAND_ROWS + 2) * scarf.stitchH;
-    hovering = 1;
-    b.onpointerleave = () => (hovering = -1);
-  }),
-);
+//the scarf ripples where your mouse is, only if its really on the stitches
+//this runs every frame, this fixes the ripple getting left behind when you scroll
+function findMouse(box) {
+  const x = mouse ? mouse[0] - box.left : -1;
+  const y = mouse ? mouse[1] - box.top : -1;
+  hovering = x >= 0 && x <= box.width && y >= 0 && y <= rowsDone * scarf.stitchH;
+  //keeps the last spot when you leave so it calms down there
+  if (hovering) {
+    mouseX = x;
+    mouseY = y;
+  }
+}
 
 scarfBox.addEventListener('click', (e) => {
   const b = $$('[data-open]')[bandAt(e)];
@@ -6640,7 +6650,8 @@ function frame(now) {
   if (nameCloth.done < nameCloth.cols * nameCloth.rows) {
     knitName(reducedMotion ? 1 : clamp((now - startTime) / 3400));
   }
-  const top = scarfBox.getBoundingClientRect().top;
+  const box = scarfBox.getBoundingClientRect();
+  const top = box.top;
   rowsWanted = clamp((innerHeight * 0.86 - top) / scarf.stitchH, 0, scarf.rows);
   //this fixes the scarf never finishing on tall screens, at the bottom of the page we just finish it
   if (scrollY + innerHeight > document.documentElement.scrollHeight - 30) {
@@ -6656,7 +6667,8 @@ function frame(now) {
     rowsDone = scarf.rows - rowsGone;
   }
   if (!reducedMotion) {
-    rippleAmount += ((hovering > 0 ? 1 : 0) - rippleAmount) * 0.07;
+    findMouse(box);
+    rippleAmount += ((hovering ? 1 : 0) - rippleAmount) * 0.07;
     mouseSpeed *= 0.9;
   }
   updateHoodie();
@@ -9111,24 +9123,27 @@ function addSecret(place, parent, drawing) {
 }
 
 //the two colours you used most in your swatch, or purple and green if you didnt make one
-//cream and gold get skipped, this fixes the scarf looking like skin
-const PURPLE_AND_GREEN = ['#6f3fa8', '#7ccf5a'];
-const LOOKS_LIKE_SKIN = ['#f3e3bf', '#e9a92f'];
+const PURPLE = '#6f3fa8';
+const LIGHT_GREEN = '#7ccf5a';
+//cream gets skipped, this fixes the yarn looking like skin
+const CREAM = '#f3e3bf';
 
-function scarfColours() {
+function swatchColours() {
+  const counts = {};
   try {
-    const counts = {};
-    JSON.parse(localStorage.getItem('swatch'))
-      .flat()
-      .forEach((colour) => (counts[colour] = (counts[colour] || 0) + 1));
-    const top = Object.keys(counts)
-      .filter((colour) => !LOOKS_LIKE_SKIN.includes(colour))
-      .sort((a, b) => counts[b] - counts[a]);
-    if (top.length > 1 && top.every((colour) => /^#[0-9a-f]{6}$/.test(colour))) {
-      return top.slice(0, 2);
+    for (const colour of JSON.parse(localStorage.getItem('swatch')).flat()) {
+      if (colour !== CREAM && /^#[0-9a-f]{6}$/.test(colour)) {
+        counts[colour] = (counts[colour] || 0) + 1;
+      }
     }
   } catch {}
-  return PURPLE_AND_GREEN;
+  const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  if (top.length === 1) {
+    //stripes need two colours, purple goes with gold and green, light green goes with the rest
+    const isLight = ['#e9a92f', '#5d7a3a'].includes(top[0]);
+    return [top[0], isLight ? PURPLE : LIGHT_GREEN];
+  }
+  return top.length ? top.slice(0, 2) : [PURPLE, LIGHT_GREEN];
 }
 
 //runs the theme picker and swaps the whole site from one look to another

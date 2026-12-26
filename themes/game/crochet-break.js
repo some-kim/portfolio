@@ -1,6 +1,6 @@
 //if you leave the player alone they sit down and crochet until you move again
 const SIT_AFTER = 8 * 60;
-const yarnColours = scarfColours();
+const yarnColours = swatchColours();
 
 const isCrocheting = () => player.idle > SIT_AFTER;
 
@@ -38,7 +38,7 @@ function drawCrochetBreak(ctx) {
   for (let row = 0; row < tall; row++) {
     //only the part on their lap gets wide, the top stays between their hands
     const width = row < 2 ? 6 : Math.min(wide, 12);
-    dot(PURPLE_AND_GREEN[row % 2], 7 - width / 2, 13 + row, width);
+    dot(yarnColours[row % 2], 7 - width / 2, 13 + row, width);
   }
   //both hands and the hook stay low, this fixes it looking like theyre smoking
   const poke = clock % 24 < 12 ? 0 : 1;
